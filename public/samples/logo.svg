@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- 샘플 데이터: 가상 브랜드 "햇살농원" 로고. 진단 시연을 위해 일부러 문제를 넣은 로고 -->
+  <rect width="800" height="500" fill="#ffffff"/>
+  <defs>
+    <radialGradient id="apple" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#ff8787"/><stop offset="0.6" stop-color="#e03131"/><stop offset="1" stop-color="#a51111"/>
+    </radialGradient>
+  </defs>
+  <!-- 1. 가늘고 연한 햇살 24개: 흰 배경에서 거의 안 보이고 축소하면 뭉개짐 -->
+  <g stroke="#ffe680" stroke-width="3" stroke-linecap="round">
+    <line x1="200" y1="150" x2="200" y2="90"/><line x1="226" y1="153" x2="241" y2="95"/><line x1="250" y1="163" x2="280" y2="111"/>
+    <line x1="270" y1="179" x2="313" y2="136"/><line x1="286" y1="200" x2="338" y2="170"/><line x1="296" y1="224" x2="354" y2="209"/>
+    <line x1="300" y1="250" x2="360" y2="250"/><line x1="296" y1="276" x2="354" y2="291"/><line x1="286" y1="300" x2="338" y2="330"/>
+    <line x1="270" y1="321" x2="313" y2="364"/><line x1="250" y1="337" x2="280" y2="389"/><line x1="226" y1="347" x2="241" y2="405"/>
+    <line x1="200" y1="350" x2="200" y2="410"/><line x1="174" y1="347" x2="159" y2="405"/><line x1="150" y1="337" x2="120" y2="389"/>
+    <line x1="130" y1="321" x2="87" y2="364"/><line x1="114" y1="300" x2="62" y2="330"/><line x1="104" y1="276" x2="46" y2="291"/>
+    <line x1="100" y1="250" x2="40" y2="250"/><line x1="104" y1="224" x2="46" y2="209"/><line x1="114" y1="200" x2="62" y2="170"/>
+    <line x1="130" y1="179" x2="87" y2="136"/><line x1="150" y1="163" x2="120" y2="111"/><line x1="174" y1="153" x2="159" y2="95"/>
+  </g>
+  <circle cx="200" cy="250" r="92" fill="#fff3bf" stroke="#ffd43b" stroke-width="2"/>
+  <!-- 2. 사과·잎·물방울·반짝임까지 세부 묘사가 많음 -->
+  <path d="M200 205 C165 185 130 215 140 260 C150 305 185 320 200 308 C215 320 250 305 260 260 C270 215 235 185 200 205 Z" fill="url(#apple)"/>
+  <path d="M200 205 C198 190 202 178 210 170" stroke="#5c3d2e" stroke-width="4" fill="none"/>
+  <path d="M208 182 C225 165 250 168 256 180 C240 192 222 192 208 182 Z" fill="#40c057"/>
+  <path d="M215 182 C228 176 240 177 250 180" stroke="#2b8a3e" stroke-width="1.5" fill="none"/>
+  <ellipse cx="170" cy="235" rx="9" ry="16" fill="#fff" opacity="0.7" transform="rotate(-25 170 235)"/>
+  <circle cx="185" cy="225" r="3" fill="#fff" opacity="0.8"/>
+  <circle cx="232" cy="285" r="5" fill="#d0ebff" opacity="0.9"/><circle cx="160" cy="290" r="3" fill="#d0ebff"/>
+  <!-- 3. 가는 이탤릭 세리프 + 연한 주황 → 작게 쓰면 안 읽힘 -->
+  <text x="370" y="262" font-family="'Nanum Myeongjo', serif" font-size="84" font-weight="300" font-style="italic" fill="#f4a259">햇살농원</text>
+  <!-- 4. 색과 서체가 너무 많음: 보라 필기체 + 초록 고딕 -->
+  <text x="372" y="306" font-family="cursive" font-size="17" fill="#9c36b5">Since 2026 · 자연을 담은 정직한 농부의 마음</text>
+  <text x="372" y="336" font-family="sans-serif" font-size="14" font-weight="700" fill="#2f9e44" letter-spacing="4">SUNNY FARM ORGANIC</text>
+</svg>

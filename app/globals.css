@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  /* MUNGCHI 브랜드 색 — 여기만 바꾸면 전체가 바뀐다 */
+  --color-paper: #f5f5f0;
+  --color-card: #ffffff;
+  --color-ink: #171717;
+  --color-muted: #66665e;
+  --color-line: #e2e2da;
+  /* 라임은 배경·면 전용. 밝은 배경 위 글자로 쓰지 않는다. 라임 위 글자는 on-accent(블랙) */
+  --color-accent: #e3fd43;
+  --color-accent-dark: #d2ec2c;
+  --color-on-accent: #171717;
+  --color-leaf: #2f7d4f;
+  --color-sev-high: #e03131;
+  --color-sev-medium: #f08c00;
+  --color-sev-low: #e0b000;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(1.15); }
+  60% { opacity: 1; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.pop-in { animation: pop-in 0.45s ease-out both; }
+
+/* 진단 중 화면: 사진 영역(overflow-hidden) 안에서 라임 라인이 위→아래로 1.5초마다 지나간다.
+   .scan-line은 사진과 같은 크기의 트랙이고, 트랙을 translateY(0→100%)로 옮겨 GPU 합성만 쓴다. */
+@keyframes scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+.scan-line {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+  animation: scan 1.5s linear infinite;
+}
+.scan-line::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -2px;
+  height: 4px;
+  background: #e3fd43;
+  box-shadow: 0 0 14px 3px rgb(227 253 67 / 0.7);
+}
+
+/* 망치로 톡톡: 아래쪽 가운데를 축으로 시계방향 15도 기울었다 돌아오기를 0.8초마다 */
+@keyframes mungchi-tap {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(15deg); }
+  60% { transform: rotate(0deg); }
+}
+.mungchi-tap {
+  transform-origin: bottom center;
+  will-change: transform;
+  animation: mungchi-tap 0.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-line,
+  .mungchi-tap { animation: none; }
+  .scan-line { display: none; }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(23 23 23 / 0.35); }
+  100% { box-shadow: 0 0 0 10px rgb(23 23 23 / 0); }
+}
+.pulse-ring { animation: pulse-ring 1.2s ease-out infinite; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
+
+/* 시작 화면(스플래시): 홈('/') 첫 진입 + 세션 1회. <head> 인라인 스크립트가 html에 .splash-on을 넣을 때만 보인다.
+   표시·페이드는 CSS만으로 끝나므로(첫 페인트부터 0.85s 유지 → 0.35s 페이드 = 총 1.2s) JS가 늦어도 깜빡이지 않는다. */
+.splash { display: none; }
+html.splash-on .splash {
+  display: flex;
+  animation: splash-out 0.35s ease 0.85s forwards;
+}
+@keyframes splash-out {
+  to { opacity: 0; visibility: hidden; }
+}
+.splash-logo { position: relative; aspect-ratio: 784 / 168; }
+.splash-logo img { position: absolute; top: 0; height: 100%; }
+.splash-logo .splash-wordmark { left: 0; width: calc(631 / 784 * 100%); }
+.splash-logo .splash-hammer {
+  left: calc(631 / 784 * 100%);
+  width: calc(153 / 784 * 100%);
+  transform-origin: 26% 89%; /* 손잡이 아래쪽 */
+  animation: splash-tap 0.55s ease-in-out 0.1s both;
+}
+@keyframes splash-tap {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(15deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.splash-on .splash { animation: splash-out 0.01s linear 0.6s forwards; }
+  .splash-logo .splash-hammer { animation: none; }
+}

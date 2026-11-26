@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <!-- 샘플 데이터: 가상 브랜드 "햇살농원 사과즙". 진단 시연을 위해 일부러 문제를 넣은 패키지 -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#ff9a6b"/>
+      <stop offset="0.5" stop-color="#e8503a"/>
+      <stop offset="1" stop-color="#9c2a2a"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <g opacity="0.35">
+    <circle cx="120" cy="300" r="90" fill="#ffd2b8"/>
+    <circle cx="480" cy="360" r="120" fill="#ffc29f"/>
+    <circle cx="300" cy="250" r="70" fill="#fff1e0"/>
+    <circle cx="210" cy="420" r="60" fill="#ffe3cf"/>
+    <circle cx="400" cy="230" r="50" fill="#fff"/>
+    <circle cx="90" cy="520" r="70" fill="#ffb38a"/>
+    <circle cx="520" cy="560" r="80" fill="#ffd8c2"/>
+  </g>
+  <!-- 1. 브랜드명이 지나치게 큼 (제품명보다 먼저 보임) -->
+  <text x="300" y="150" text-anchor="middle" font-family="'Nanum Myeongjo', serif" font-size="112" font-weight="800" fill="#ffe14d" stroke="#7a1f00" stroke-width="3">햇살농원</text>
+  <!-- 2. 제품명: 가는 서체 + 밝은 색 + 복잡한 배경 → 안 읽힘 -->
+  <text x="300" y="352" text-anchor="middle" font-family="sans-serif" font-size="58" font-weight="200" fill="#ffd9c7" letter-spacing="6">사과즙</text>
+  <text x="300" y="388" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="300" fill="#ffe8dc">APPLE JUICE · 의성 꿀사과</text>
+  <!-- 3. 색이 제각각인 배지 5개 -->
+  <g font-family="sans-serif" font-weight="700" text-anchor="middle">
+    <circle cx="90" cy="530" r="52" fill="#2f9e44"/><text x="90" y="538" font-size="22" fill="#fff">100%</text>
+    <circle cx="205" cy="505" r="46" fill="#1c7ed6"/><text x="205" y="512" font-size="20" fill="#fff">국내산</text>
+    <rect x="262" y="540" width="120" height="56" rx="10" fill="#f08c00"/><text x="322" y="576" font-size="22" fill="#fff">무첨가</text>
+    <circle cx="430" cy="510" r="48" fill="#ae3ec9"/><text x="430" y="518" font-size="20" fill="#fff">HACCP</text>
+    <polygon points="530,470 562,520 530,570 498,520" fill="#fab005"/><text x="530" y="528" font-size="20" fill="#7a1f00">NEW</text>
+  </g>
+  <text x="300" y="680" text-anchor="middle" font-family="cursive" font-size="30" fill="#fff8e7" font-style="italic">자연이 키운 달콤함 그대로~♥</text>
+  <!-- 4. 용량·구성 정보가 너무 작음 -->
+  <text x="575" y="772" text-anchor="end" font-family="sans-serif" font-size="13" fill="#ffc9b0">110ml × 15포</text>
+</svg>
